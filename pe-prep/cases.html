@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private equity case drills</title>
+<meta name="claude:search" content="Five Bain Capital-style private equity interview cases to practise live: a car wash roll-up, a cyclical industrial, a vertical software take-private, a physician practice platform and a corporate carve-out. Each case has an interviewer prompt, data exhibits, questions to answer in your own notes and strong answers that stay hidden until you reveal them. It is laid out like a transit map, with each case as a coloured line and each question as a station. Also known as PE case interview prep, LBO case practice or a buyout interview casebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0d0f12,#eef1f5);--mute:light-dark(#555b66,#a3abb8);--rule:light-dark(#e2e4e8,#262b34);--panel:light-dark(#f4f5f7,#151a21);--deep:light-dark(#0d0f12,#161b23);--on-deep:#f3f5f8;--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:#00a05a;--black:light-dark(#0d0f12,#eef1f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.015em}
+h3{font-size:22px}
+h4{font-size:18px}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+b,strong{font-weight:700}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.lede{font-size:clamp(17px,2vw,20px);max-width:62ch;color:var(--mute);margin-top:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-weight:600}
+.meta span{white-space:nowrap}
+
+/* hero line */
+.line{list-style:none;padding:0;margin:clamp(34px,5vw,56px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.stn{position:relative;border-top:12px solid var(--c);padding:28px 18px 0 0}
+.stn::before{content:"";position:absolute;top:-21px;left:-2px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:7px solid var(--ink)}
+.stn a{text-decoration:none;display:block}
+.stn a:hover h3,.stn a:focus-visible h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.stn h3{font-size:clamp(20px,2vw,25px);margin-bottom:6px}
+.stn .sec{font-weight:700;color:var(--mute);margin:0 0 10px}
+.stn ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
+.stn li{padding:2px 0}
+.stn .lvl{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
+@media(max-width:820px){.line{grid-template-columns:1fr}.stn{border-top:0;border-left:12px solid var(--c);padding:0 0 26px 26px;margin-left:10px}.stn::before{top:0;left:-21px}}
+
+/* toolkit */
+.kit{background:var(--deep);color:var(--on-deep)}
+.kit .lede{color:#c3cad6}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,3vw,40px);margin-top:30px}
+.kit h3{font-size:20px;margin-bottom:12px}
+.kit ul{margin:0;padding-left:18px}
+.kit li{margin-bottom:8px}
+.kit li b{color:#fff}
+.fw{counter-reset:f;list-style:none;padding:0!important}
+.fw li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.fw li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c,#fff);color:#0d0f12;font-weight:800;font-size:14px;margin-top:1px}
+.irr{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.irr th,.irr td{padding:7px 8px;border-bottom:1px solid #2c333e;text-align:right}
+.irr th:first-child,.irr td:first-child{text-align:left}
+.irr th{font-weight:700;color:#c3cad6}
+.kit .note{color:#c3cad6;font-size:14px;margin-top:10px}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:8px;overflow-x:auto}
+.bar a{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:8px;display:flex;align-items:center;gap:8px;min-height:44px}
+.bar a i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.bar a:hover{background:var(--panel)}
+.bar .sp{flex:1}
+button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+button:hover{background:var(--panel)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bar button{flex:none}
+
+/* cases */
+.case{border-top:1px solid var(--rule)}
+.chead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.chead{grid-template-columns:1fr}}
+.tag{font-weight:700;color:var(--mute);margin-bottom:10px}
+.tag i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);vertical-align:-1px;margin-right:8px}
+.prompt{font-size:clamp(17px,1.8vw,19px);border-left:6px solid var(--c);padding:4px 0 4px 18px;margin-top:20px}
+.prompt p:last-child{margin:0}
+.facts{background:var(--panel);border-radius:14px;padding:20px 22px}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+.facts dt{font-weight:700}
+.facts dd{margin:0;color:var(--mute)}
+.facts .clock{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.facts .clock output{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.track{margin-top:clamp(28px,4vw,44px);border-left:12px solid var(--c);margin-left:10px;padding-left:clamp(20px,3vw,40px)}
+.q{position:relative;padding-bottom:clamp(30px,4vw,44px)}
+.q::before{content:"";position:absolute;left:calc(-1 * clamp(20px,3vw,40px) - 21px);top:-2px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:7px solid var(--ink)}
+.q h3{font-size:clamp(20px,2.2vw,24px);margin-bottom:10px}
+.q h3 span{color:var(--mute);font-weight:700;margin-right:8px}
+.ask{font-size:17.5px;max-width:75ch}
+.ask::before{content:"Interviewer: ";font-weight:700}
+.ex{margin:16px 0 18px}
+.ex h4{font-size:16px;margin-bottom:8px}
+table.d{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15.5px}
+table.d th,table.d td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+table.d th:first-child,table.d td:first-child{text-align:left}
+table.d thead th{border-bottom:2px solid var(--ink);font-weight:700}
+table.d tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+table.d caption{caption-side:bottom;text-align:left;color:var(--mute);font-size:14px;padding-top:8px}
+textarea{display:block;width:100%;max-width:820px;min-height:96px;margin:6px 0 12px;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;resize:vertical}
+details{max-width:860px;border:2px solid var(--ink);border-radius:12px;background:var(--bg)}
+summary{cursor:pointer;font-weight:800;padding:12px 16px;min-height:44px;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;flex:none}
+details[open] summary::before{content:"\2212"}
+details[open] summary{border-bottom:1px solid var(--rule)}
+.ans{padding:14px 18px 6px}
+.ans ul,.ans ol{padding-left:20px;margin:0 0 12px}
+.ans li{margin-bottom:6px}
+.math{background:var(--panel);border-radius:10px;padding:12px 14px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.math p{margin:0 0 4px}
+.key{font-weight:700;border-left:4px solid var(--c);padding-left:12px}
+.wrap-up{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,3vw,32px);margin-top:4px}
+.wrap-up > div{background:var(--panel);border-radius:14px;padding:20px 22px}
+.wrap-up h4{margin-bottom:10px}
+.wrap-up ul{margin:0;padding-left:18px}
+.wrap-up li{margin-bottom:6px}
+.primer{font-weight:600;margin-top:14px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Private equity case drills</h1>
+    <p class="lede">Five live-interview cases in the Bain Capital style. The interviewer leads; you structure, ask for the right data, do the maths out loud and end with a clear call: invest or pass, at what price, and what you would need to believe. Each case hides a trap that sinks most candidates.</p>
+    <div class="meta"><span>5 cases</span><span>About 35 minutes each</span><span>25 interviewer questions</span><span>Answers hidden until you reveal them</span><span><a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu">Companion: US industry primer</a></span></div>
+    <ol class="line">
+      <li class="stn" style="--c:var(--red)"><a href="#case-1"><h3>Brightwash Express</h3><p class="sec">Consumer · multi-site roll-up</p><ul><li>Unit economics and cohorts</li><li>Quality of EBITDA</li><li>Sale-leasebacks</li></ul></a><span class="lvl">Hard</span></li>
+      <li class="stn" style="--c:var(--blue)"><a href="#case-2"><h3>Hydra Fluid Components</h3><p class="sec">Industrials · secondary buyout</p><ul><li>Price versus volume</li><li>Downturn and trough leverage</li><li>Peak multiple on peak earnings</li></ul></a><span class="lvl">Hard</span></li>
+      <li class="stn" style="--c:var(--amber)"><a href="#case-3"><h3>FieldLine</h3><p class="sec">Software · take-private</p><ul><li>Gross versus net revenue</li><li>Retention decomposition</li><li>SBC and capitalised R&amp;D</li></ul></a><span class="lvl">Very hard</span></li>
+      <li class="stn" style="--c:var(--green)"><a href="#case-4"><h3>Summit GI Partners</h3><p class="sec">Healthcare · physician platform</p><ul><li>Pro forma EBITDA</li><li>Cash conversion red flags</li><li>Regulatory and clinical risk</li></ul></a><span class="lvl">Very hard</span></li>
+      <li class="stn" style="--c:var(--black)"><a href="#case-5"><h3>Kestrel Ingredients</h3><p class="sec">Food ingredients · carve-out</p><ul><li>Standalone costs</li><li>Supply agreement value</li><li>Pricing tail risk</li></ul></a><span class="lvl">Very hard</span></li>
+    </ol>
+  </div>
+</header>
+
+<section class="band kit" id="toolkit">
+  <div class="wrap">
+    <h2>How the interview actually runs</h2>
+    <p class="lede">Bain Capital grew out of a consulting firm, and its case interviews still feel like consulting. They are interviewer-led and about the business more than the model. The difference from consulting is the question underneath: would you put the fund's money in, and at what price? You are scored on structure, commercial intuition, accuracy with numbers, judgement and how clearly you communicate.</p>
+    <div class="kgrid">
+      <div>
+        <h3>A framework you tailor, never recite</h3>
+        <ol class="fw">
+          <li style="--c:#ff6b66"><span><b>Market.</b> Size, growth, cyclicality, structure. Where are we in the cycle?</span></li>
+          <li style="--c:#7fa8ff"><span><b>Competitive position.</b> Share, moat, pricing power, customer stickiness, substitutes.</span></li>
+          <li style="--c:var(--amber)"><span><b>Business quality.</b> Unit economics, margins, capital intensity, cash conversion, recurring revenue.</span></li>
+          <li style="--c:#3fd18e"><span><b>Value creation.</b> The levers we control: price, cost, mix, M&amp;A, management.</span></li>
+          <li style="--c:#fff"><span><b>Deal.</b> Price, leverage capacity, returns, who buys it from us.</span></li>
+          <li style="--c:#c3cad6"><span><b>Risks.</b> What kills it, how you would diligence it, what would change your mind.</span></li>
+        </ol>
+        <p class="note">Open with a hypothesis ("this looks like a good business at a bad price, here is how I would test that"), then name the two or three issues that decide this deal. Spend your time there.</p>
+      </div>
+      <div>
+        <h3>Returns shorthand</h3>
+        <div class="scroll"><table class="irr">
+          <thead><tr><th>Multiple of money</th><th>3 years</th><th>5 years</th><th>7 years</th></tr></thead>
+          <tbody>
+            <tr><td>1.5x</td><td>14%</td><td>8%</td><td>6%</td></tr>
+            <tr><td>2.0x</td><td>26%</td><td>15%</td><td>10%</td></tr>
+            <tr><td>2.5x</td><td>36%</td><td>20%</td><td>14%</td></tr>
+            <tr><td>3.0x</td><td>44%</td><td>25%</td><td>17%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Mega-cap funds typically underwrite about 2.0–2.5x and 15–20%+ gross IRR. Returns come from three places: EBITDA growth, a change in the multiple, and paying down debt. Lean on the first; never underwrite the second.</p>
+      </div>
+      <div>
+        <h3>Accounting you must have cold</h3>
+        <ul>
+          <li><b>EBITDA is not cash.</b> Subtract capex, working capital, interest, cash taxes, lease payments, capitalised costs and real equity compensation.</li>
+          <li><b>Working capital.</b> Growth absorbs cash and decline releases it. That is why distributors throw off cash in recessions.</li>
+          <li><b>Capitalising a cost</b> (software, commissions) moves it below EBITDA. The cash still leaves.</li>
+          <li><b>Gross or net revenue.</b> Pass-through revenue inflates sales and dilutes margins. Value the business on net.</li>
+          <li><b>Adjusted EBITDA add-backs.</b> Pro forma acquisitions, synergies, run-rates and "one-offs". Ask whether a future buyer will pay for each.</li>
+          <li><b>Leases.</b> Operating-lease rent sits above EBITDA, so rent is debt-like. Finance-lease cost sits below EBITDA.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="bar" aria-label="Cases">
+  <div class="wrap">
+    <a href="#case-1" style="--c:var(--red)"><i></i>Brightwash</a>
+    <a href="#case-2" style="--c:var(--blue)"><i></i>Hydra</a>
+    <a href="#case-3" style="--c:var(--amber)"><i></i>FieldLine</a>
+    <a href="#case-4" style="--c:var(--green)"><i></i>Summit GI</a>
+    <a href="#case-5" style="--c:var(--black)"><i></i>Kestrel</a>
+    <span class="sp"></span>
+    <button type="button" id="reveal-all" aria-pressed="false">Reveal all answers</button>
+  </div>
+</nav>
+
+<!-- ============ CASE 1 ============ -->
+<section class="band case" id="case-1" style="--c:var(--red)">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <p class="tag"><i></i>Case 1 · Consumer services · secondary buyout</p>
+        <h2>Brightwash Express</h2>
+        <div class="prompt">
+          <p>"A mid-market sponsor grew Brightwash from 40 to 180 express car washes across the Sun Belt over six years, mostly by building new sites. About 70% of wash revenue comes from unlimited monthly memberships. The banker's book shows <b>$135M of adjusted EBITDA</b> and guides to <b>14x, about $1.9B</b>. We have three weeks to submit a bid. Should we?"</p>
+        </div>
+      </div>
+      <aside class="facts">
+        <dl>
+          <dt>Sites</dt><dd>180 (100 sold and leased back, 80 owned)</dd>
+          <dt>Revenue</dt><dd>$322M LTM</dd>
+          <dt>Build cost</dt><dd>$5.5M per site (land $2.0M, building and equipment $3.5M)</dd>
+          <dt>Site costs</dt><dd>About $0.6M fixed a year plus 15% of revenue variable</dd>
+          <dt>Corporate</dt><dd>$28M overhead; $30M rent on leased sites</dd>
+        </dl>
+        <p class="primer">Background reading in the primer: <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#cons-svcs">Multi-site consumer services</a> and <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#cons-rest">Restaurants</a>.</p>
+        <div class="clock"><output id="clk-1">35:00</output><button type="button" data-clock="1">Start clock</button></div>
+      </aside>
+    </div>
+
+    <div class="track">
+      <div class="q">
+        <h3><span>Q1</span>Structure</h3>
+        <p class="ask">"How would you think about whether this is a good investment? Take a minute."</p>
+        <textarea id="n-1-1" aria-label="Your notes for case 1 question 1" placeholder="Your structure"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">Hypothesis: this is a fixed-cost, real-estate-heavy business whose valuation rests on new sites earning high returns. So I want the cohort data first, then the quality of the $135M.</p>
+          <ol>
+            <li><b>Market supply and demand.</b> Demand is steady: car ownership, Sun Belt population growth and a shift from at-home and in-bay washing to express tunnels. Supply is the real question. How many competing tunnels are opening near our sites, funded by cheap sponsor capital?</li>
+            <li><b>Unit economics by cohort.</b> Average unit volume (AUV) and site EBITDAR for each year's openings, ramp curves, member counts and churn. What does a new $5.5M site earn today versus three years ago?</li>
+            <li><b>Quality of earnings.</b> What is inside the $135M? Rent, pre-opening costs and run-rate adjustments.</li>
+            <li><b>Real estate and the balance sheet.</b> Owned versus leased sites, lease-adjusted leverage and how much flexibility we have to close bad sites.</li>
+            <li><b>Value creation and exit.</b> Keep building, buy independents, or harvest the existing sites? Who buys this business in five years, and on what story?</li>
+          </ol>
+          <p>Weak answers recite "market, company, financials, risks" without saying which question decides the deal.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q2</span>New-site returns</h3>
+        <p class="ask">"Here's the site data. What's the return on a new build, and what does it tell you?"</p>
+        <div class="ex">
+          <h4>Exhibit 1A · Site portfolio, LTM</h4>
+          <div class="scroll"><table class="d stack">
+            <thead><tr><th>Cohort</th><th>Sites</th><th>AUV</th><th>Site EBITDAR</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td>Mature (built 2021 or earlier)</td><td>120</td><td>$2.00M</td><td>$1.10M</td><td>55%</td></tr>
+              <tr><td>Built 2022–23</td><td>36</td><td>$1.55M</td><td>$0.72M</td><td>46%</td></tr>
+              <tr><td>Built 2024–25 (annualised)</td><td>24</td><td>$1.10M</td><td>$0.34M</td><td>31%</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="ex">
+          <h4>Exhibit 1B · AUV by year since opening ($M)</h4>
+          <div class="scroll"><table class="d">
+            <thead><tr><th>Cohort</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th></tr></thead>
+            <tbody>
+              <tr><td>2019–21 builds</td><td>1.35</td><td>1.75</td><td>1.95</td><td>2.05</td></tr>
+              <tr><td>2022–23 builds</td><td>1.20</td><td>1.45</td><td>1.55</td><td>—</td></tr>
+              <tr><td>2024–25 builds</td><td>0.95</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+            <caption>Competing express tunnels within 3 miles of the average site: 1.4 in 2021, 3.1 in 2025.</caption>
+          </table></div>
+        </div>
+        <textarea id="n-1-2" aria-label="Your notes for case 1 question 2" placeholder="Cash-on-cash returns, payback, so what"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Mature site: $1.10M ÷ $5.5M = <b>20% cash-on-cash</b>, about a 5-year payback. That explains the build-out.</p>
+            <p>2022–23 cohort, levelling off near $1.55M: $0.72M ÷ $5.5M = <b>13%</b>.</p>
+            <p>2024–25 cohort opened 21% below the prior cohort (0.95 versus 1.20). If it levels off near $1.30M: 1.30 − 0.60 − 0.195 = $0.505M, so <b>about 9%</b>.</p>
+          </div>
+          <ul>
+            <li><b>Operating leverage cuts both ways.</b> AUV down 22% ($2.00M to $1.55M) takes EBITDAR down 35% ($1.10M to $0.72M), because $0.6M of cost is fixed.</li>
+            <li><b>The growth algorithm is broken.</b> At 9–13% unlevered returns, new builds barely beat the cost of capital. Yet the 14x ask prices Brightwash as a high-return growth company.</li>
+            <li><b>Why are cohorts weaker?</b> Three candidates: competitor saturation (tunnel density more than doubled), our own infill cannibalising older sites, and worse real estate because the best corners went first. I'd ask for mature-site AUV split by whether a new Brightwash or a competitor opened nearby.</li>
+          </ul>
+          <p class="key">So what: value this as a mature, high-margin, ex-growth site portfolio, not a white-space roll-out.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q3</span>Quality of EBITDA</h3>
+        <p class="ask">"The banker's $135M is built like this. What would you actually underwrite?"</p>
+        <div class="ex">
+          <h4>Exhibit 1C · EBITDA bridge and membership data</h4>
+          <div class="scroll"><table class="d">
+            <thead><tr><th>Item</th><th>$M</th></tr></thead>
+            <tbody>
+              <tr><td>Site EBITDAR (all 180 sites)</td><td>166</td></tr>
+              <tr><td>Less rent on sale-leaseback sites</td><td>(30)</td></tr>
+              <tr><td>Less corporate overhead</td><td>(28)</td></tr>
+              <tr class="tot"><td>Reported EBITDA</td><td>108</td></tr>
+              <tr><td>+ Pre-opening costs</td><td>5</td></tr>
+              <tr><td>+ Run-rate: young sites "at maturity"</td><td>16</td></tr>
+              <tr><td>+ "One-time" membership marketing</td><td>6</td></tr>
+              <tr class="tot"><td>Adjusted EBITDA (banker)</td><td>135</td></tr>
+            </tbody>
+            <caption>Members per mature site: 3,800 in 2023, 3,400 in 2025. Monthly churn up from 3.5% to 4.6%. Price raised from $29.99 to $34.99 in 2024.</caption>
+          </table></div>
+        </div>
+        <textarea id="n-1-3" aria-label="Your notes for case 1 question 3" placeholder="Accept or reject each add-back"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <ul>
+            <li><b>Pre-opening, $5M.</b> This recurs for as long as you keep building. If you underwrite the growth, you must underwrite the cost. Given Q2, I would stop most building, so I exclude it.</li>
+            <li><b>Run-rate, $16M.</b> This is forward earnings, not last year's. It is also contradicted by the cohorts: the 2022–23 sites look stuck near $1.55M. Credible ramp is perhaps $8–10M over 2–3 years. Value it separately with a haircut, never inside the multiple.</li>
+            <li><b>Membership marketing, $6M.</b> Clearly recurring. At 4.6% monthly churn a site loses about 156 of its 3,400 members every month, so replacing them is a permanent cost.</li>
+          </ul>
+          <div class="math">
+            <p>Underwritable EBITDA ≈ <b>$108M</b>. The $1.9B ask is 14x the banker's number but <b>17.6x</b> the real one.</p>
+            <p>Membership: 3,400 × $34.99 × 12 ≈ $1.43M a site, up 4% on 2023, while members fell 11%. Price is hiding a volume decline.</p>
+            <p>Annual retention ≈ 0.954<sup>12</sup> ≈ 57%. "Recurring" revenue that loses 43% of members a year is not recurring revenue.</p>
+          </div>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q4</span>The sale-leaseback curveball</h3>
+        <p class="ask">"The seller suggests we sell the real estate under the 80 owned sites for $480M at a 6.5% cap rate to shrink our equity cheque. Rent would be $31M a year with 2% escalators. Good idea?"</p>
+        <textarea id="n-1-4" aria-label="Your notes for case 1 question 4" placeholder="Value created or just financing?"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Rent: $480M × 6.5% = $31.2M. Lost EBITDA valued at 12x = $374M, against $480M of cash.</p>
+            <p>That looks like $100M of "free value": real-estate buyers pay 15.4x rent (1 ÷ 6.5%), while the operating business trades nearer 12x.</p>
+          </div>
+          <ul>
+            <li><b>It is mostly financing, not value creation.</b> Rent is senior, fixed and escalating. Capitalised at about 8x, $31M of rent is roughly $250M of debt-like obligation. Lease-adjusted leverage jumps.</li>
+            <li><b>Breakeven rises.</b> Fixed cost per site becomes $0.6M + $0.39M rent, so site breakeven AUV = 0.99 ÷ 0.85 ≈ <b>$1.16M</b>. The 2024–25 cohort, at $1.10M, would lose money after rent.</li>
+            <li><b>Flexibility disappears.</b> Master leases make it hard to close losing sites in a saturating market, which is exactly the option you need now.</li>
+            <li><b>Precedent.</b> Zips Car Wash's 2025 Chapter 11 followed a build-out funded partly by sale-leasebacks in crowded markets.</li>
+          </ul>
+          <p class="key">Answer: keep the owned real estate as a downside cushion. Sell it later only for sites with proven, stable volumes.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q5</span>Recommendation</h3>
+        <p class="ask">"Partner meeting in five minutes. Do we bid, and what do we need to believe?"</p>
+        <textarea id="n-1-5" aria-label="Your notes for case 1 question 5" placeholder="Bid or pass, price, what you need to believe"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">Not at $1.9B. It is a good set of mature sites inside a broken growth story, priced as if the growth still works.</p>
+          <ul>
+            <li><b>Price.</b> About 11–12x the $108M of underwritable EBITDA, so roughly $1.2–1.3B. Above that we are paying for growth the cohorts don't support.</li>
+            <li><b>Plan.</b> Stop greenfield building in saturated markets. Run the mature sites for cash (55% site margins). Prune the bottom decile. Grow through tuck-ins of independents at 5–7x in less crowded Midwest and Northeast markets. Manage churn before pushing membership price again.</li>
+            <li><b>Need to believe.</b> Competitor openings slow as capital tightens. Churn settles below 4%. The weak cohorts reflect location, not demand.</li>
+            <li><b>What would change my mind.</b> If the cannibalisation study shows the decline is self-inflicted infill, and builds in uncrowded markets still ramp to about $1.9M, the growth story partly returns.</li>
+          </ul>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="wrap-up">
+      <div><h4>Where candidates go wrong</h4><ul><li>Taking $135M at face value.</li><li>Calling memberships "recurring" without checking churn.</li><li>Missing that mature-site revenue is flat only because of the price rise.</li><li>Treating the sale-leaseback as free money.</li></ul></div>
+      <div><h4>Accounting check</h4><ul><li>Under ASC 842, operating-lease rent is an operating expense, so EBITDA is after rent. Finance-lease cost sits below EBITDA, so lease structure changes reported EBITDA.</li><li>GAAP expenses pre-opening costs as incurred, which is why sponsors add them back.</li><li>EBITDAR minus rent equals EBITDA. Compare companies on EBITDAR and lease-adjusted leverage.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 2 ============ -->
+<section class="band case" id="case-2" style="--c:var(--blue)">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <p class="tag"><i></i>Case 2 · Industrials · secondary buyout</p>
+        <h2>Hydra Fluid Components</h2>
+        <div class="prompt">
+          <p>"Hydra makes hydraulic and pneumatic valves, fittings and hoses. It sells to equipment makers for new machines (OE) and through distributors for replacement parts (aftermarket). Its sponsor owner is selling after five years: <b>$1.2B revenue, $240M EBITDA</b>, and management pitches <b>7.5% organic growth a year</b>. The ask is <b>13x, about $3.1B</b>. What do you think?"</p>
+        </div>
+      </div>
+      <aside class="facts">
+        <dl>
+          <dt>End markets</dt><dd>Construction, agriculture, trucks, factory equipment</dd>
+          <dt>Cost base</dt><dd>Materials 40% of revenue, direct labour 12%, plant overhead 15%, SG&amp;A 13%</dd>
+          <dt>Working capital</dt><dd>25% of revenue</dd>
+          <dt>Capex</dt><dd>About 3% of revenue</dd>
+          <dt>Debt cost</dt><dd>About 8.5%</dd>
+        </dl>
+        <p class="primer">Background reading in the primer: <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#ind-machinery">Machinery &amp; diversified industrials</a> and <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#ind-dist">Industrial &amp; specialty distribution</a>.</p>
+        <div class="clock"><output id="clk-2">35:00</output><button type="button" data-clock="2">Start clock</button></div>
+      </aside>
+    </div>
+
+    <div class="track">
+      <div class="q">
+        <h3><span>Q1</span>Structure</h3>
+        <p class="ask">"Where do you start?"</p>
+        <textarea id="n-2-1" aria-label="Your notes for case 2 question 1" placeholder="Your structure"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">In a cyclical, the first question is where we are in the cycle and what the trough looks like. Debt is fixed; EBITDA is not.</p>
+          <ol>
+            <li><b>Quality of growth.</b> Split growth into price and volume. Will the price stick, and is the margin gain structural or a timing gap between prices and costs?</li>
+            <li><b>Mix.</b> OE versus aftermarket. These are two different businesses: OE is cyclical and concentrated, aftermarket is an annuity on the installed base.</li>
+            <li><b>Competitive position.</b> Are its parts specified into OEM platforms? How much switching cost do distributors and end users face? What is a failure worth to the customer against what the part costs?</li>
+            <li><b>Downside.</b> Decremental margins, working-capital release and trough leverage, which sets how much debt the business can carry.</li>
+            <li><b>Value creation and price.</b> Mix shift, pricing, 80/20 simplification, bolt-ons. Is 13x a peak multiple on peak earnings?</li>
+          </ol>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q2</span>The 7.5% growth claim</h3>
+        <p class="ask">"React to management's growth story using this."</p>
+        <div class="ex">
+          <h4>Exhibit 2A · Five-year history</h4>
+          <div class="scroll"><table class="d">
+            <thead><tr><th>Year</th><th>Revenue ($M)</th><th>Price index</th><th>EBITDA ($M)</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td>2021</td><td>900</td><td>100</td><td>153</td><td>17.0%</td></tr>
+              <tr><td>2022</td><td>1,040</td><td>110</td><td>187</td><td>18.0%</td></tr>
+              <tr><td>2023</td><td>1,150</td><td>119</td><td>219</td><td>19.0%</td></tr>
+              <tr><td>2024</td><td>1,230</td><td>125</td><td>246</td><td>20.0%</td></tr>
+              <tr><td>2025 LTM</td><td>1,200</td><td>128</td><td>240</td><td>20.0%</td></tr>
+            </tbody>
+            <caption>Steel, brass and aluminium prices peaked in 2022 and have fallen since.</caption>
+          </table></div>
+        </div>
+        <textarea id="n-2-2" aria-label="Your notes for case 2 question 2" placeholder="Decompose price versus volume"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Revenue +33% (900 to 1,200) ÷ price +28% → volume = 1.333 ÷ 1.28 = <b>+4% over four years</b>, about 1% a year.</p>
+            <p>2025 volume: (1,200 ÷ 1.28) ÷ (1,230 ÷ 1.25) = 937.5 ÷ 984 = <b>−4.7%</b>. Units are already falling.</p>
+          </div>
+          <ul>
+            <li><b>The "organic growth" is inflation pass-through.</b> Underlying demand is flat to down.</li>
+            <li><b>The 300bp of margin gain is mostly price-versus-cost timing.</b> Prices rose with metals in 2021–22 and held while metals fell after 2022. Part of that reverses if OE contracts carry metal surcharges that unwind.</li>
+            <li><b>The key diligence question:</b> how much of the price rise is index-linked (OE, likely to reverse) and how much is list price on low-cost, critical replacement parts (aftermarket, likely to stick)?</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q3</span>Recession</h3>
+        <p class="ask">"We think there's a 40% chance of an equipment downturn in the next two years. In the last one, OE volumes fell 35% and aftermarket 10%. What happens to EBITDA and cash, and how much debt would you put on this?"</p>
+        <div class="ex">
+          <h4>Exhibit 2B · Segments, LTM</h4>
+          <div class="scroll"><table class="d stack">
+            <thead><tr><th>Segment</th><th>Revenue</th><th>EBITDA margin</th><th>Customers</th></tr></thead>
+            <tbody>
+              <tr><td>OE (new equipment)</td><td>$660M</td><td>12%</td><td>Top 5 OEMs are 60% of OE sales</td></tr>
+              <tr><td>Aftermarket</td><td>$540M</td><td>30%</td><td>About 300 distributors, thousands of end users</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <textarea id="n-2-3" aria-label="Your notes for case 2 question 3" placeholder="Trough revenue, EBITDA, cash, leverage"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Revenue lost: OE 660 × 35% = $231M, aftermarket 540 × 10% = $54M. Total $285M, so revenue falls to <b>$915M (−24%)</b>.</p>
+            <p>Variable costs ≈ materials 40% + half of labour 6% = 46%, so contribution margin ≈ 54%.</p>
+            <p>EBITDA lost before any action: 54% × 285 = $154M. Management cuts about $40M of fixed cost. Trough EBITDA ≈ 240 − 154 + 40 = <b>$126M (−48%)</b>.</p>
+            <p>Cash: working capital at 25% of revenue releases 25% × 285 ≈ <b>$71M</b>. Capex falls to about 2%, roughly $18M.</p>
+          </div>
+          <ul>
+            <li><b>At 6x leverage ($1.44B):</b> trough leverage is 11.4x. Interest of about $122M eats nearly all of the EBITDA. The year-one working-capital release keeps cash flow positive (126 − 122 − 18 + 71 ≈ +$57M), but that release happens once. In year two you are drawing on the revolver.</li>
+            <li><b>Size debt to the trough.</b> For 1.5x interest cover at the trough, interest ≤ $84M, so debt ≤ about $1.0B, roughly <b>4–4.5x</b> today's EBITDA, not 6x.</li>
+            <li><b>Intuition:</b> cash flow holds up much better than EBITDA in a downturn because working capital unwinds. That buys time, but it does not cure leverage.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q4</span>Returns at the asking price</h3>
+        <p class="ask">"Say we pay 13x with 4.5x leverage. Our base case gets EBITDA to $320M by year five, and debt pays down to $600M. What do we make if we exit at 13x? At 11x? What price gets us to 2x?"</p>
+        <textarea id="n-2-4" aria-label="Your notes for case 2 question 4" placeholder="Equity in, equity out, MOIC"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Entry: EV $3.12B, debt 4.5 × 240 = $1.08B, equity <b>$2.04B</b>.</p>
+            <p>Exit at 13x: 320 × 13 = $4.16B − $0.6B = $3.56B → <b>1.75x, about 12% IRR</b>.</p>
+            <p>Exit at 11x: 320 × 11 = $3.52B − $0.6B = $2.92B → <b>1.43x, about 7%</b>.</p>
+            <p>For 2.0x at a 13x exit: equity in ≤ 3.56 ÷ 2 = $1.78B, so EV ≤ $1.78B + $1.08B = <b>$2.86B, about 11.9x</b>.</p>
+          </div>
+          <ul>
+            <li>The base case assumes no recession during the hold, which Q3 says is a 40% risk.</li>
+            <li>The real risk is a double peak: a peak multiple on peak, price-inflated earnings. On mid-cycle EBITDA of perhaps $190M, 13x LTM is about 16x mid-cycle.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q5</span>Recommendation</h3>
+        <p class="ask">"So what do we do?"</p>
+        <textarea id="n-2-5" aria-label="Your notes for case 2 question 5" placeholder="Bid or pass, price, what you need to believe"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">A good business at the wrong point in the cycle and the wrong price. Bid about 11–11.5x LTM ($2.65–2.75B) with 4–4.5x leverage, or walk.</p>
+          <ul>
+            <li><b>Why it is good.</b> The aftermarket is 45% of revenue and about two-thirds of EBITDA (162 of 241). It is an annuity on an installed base that keeps needing parts for 10–15 years. OE is the razor; aftermarket is the blade.</li>
+            <li><b>Value creation.</b> Shift mix towards aftermarket through tuck-ins at 8–9x. Disciplined pricing on the long tail of slow-moving aftermarket parts (not TransDigm-style extremes, because distributors push back). 80/20 simplification of SKUs and customers. Plant consolidation.</li>
+            <li><b>Pay up only if</b> aftermarket price increases held through past deflations (2015–16, 2019–20), recent OE platform wins grow the future installed base, and the aftermarket share is heading above 50%.</li>
+          </ul>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="wrap-up">
+      <div><h4>Where candidates go wrong</h4><ul><li>Accepting "organic growth" without splitting out price.</li><li>Ignoring trough leverage, or forgetting that working capital releases cash in a downturn.</li><li>Valuing OE and aftermarket as one business.</li><li>Applying a peak multiple to peak earnings.</li></ul></div>
+      <div><h4>Accounting check</h4><ul><li>FIFO flatters margins during inflation, because cheaper old inventory is matched against new, higher prices. LIFO does the reverse. Ask which Hydra uses.</li><li>Absorption costing: cutting production in a downturn leaves fixed overhead under-absorbed, which hits gross margin beyond the volume loss. Building inventory flatters margins.</li><li>Rising inventory alongside falling volume is a warning sign.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 3 ============ -->
+<section class="band case" id="case-3" style="--c:var(--amber)">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <p class="tag"><i></i>Case 3 · Vertical software · take-private</p>
+        <h2>FieldLine</h2>
+        <div class="prompt">
+          <p>"FieldLine is a listed company that sells cloud software to residential HVAC, plumbing and electrical contractors: scheduling, dispatch, quoting, invoicing and built-in card payments. <b>$300M revenue growing 24%, $60M adjusted EBITDA.</b> The stock is down 45% since its IPO. The board would accept about <b>$2.4B enterprise value</b>, a 30% premium. Should we take it private?"</p>
+        </div>
+      </div>
+      <aside class="facts">
+        <dl>
+          <dt>Customers</dt><dd>About 20,800 contractors</dd>
+          <dt>Competitors</dt><dd>ServiceTitan (larger contractors), Jobber and Housecall Pro (smaller ones)</dd>
+          <dt>Stock comp</dt><dd>$24M a year, added back to adjusted EBITDA</dd>
+          <dt>Capitalised R&amp;D</dt><dd>$18M a year</dd>
+        </dl>
+        <p class="primer">Background reading in the primer: <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#tech-vsw">Vertical software</a> and <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#fin-payments">Payments &amp; merchant acquiring</a>.</p>
+        <div class="clock"><output id="clk-3">35:00</output><button type="button" data-clock="3">Start clock</button></div>
+      </aside>
+    </div>
+
+    <div class="track">
+      <div class="q">
+        <h3><span>Q1</span>Structure and margins</h3>
+        <p class="ask">"Lay out your approach. Then tell me: gross margin is 58%. Isn't that low for software?"</p>
+        <div class="ex">
+          <h4>Exhibit 3A · Revenue streams, LTM</h4>
+          <div class="scroll"><table class="d stack">
+            <thead><tr><th>Stream</th><th>Revenue ($M)</th><th>Growth</th><th>Gross margin</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription</td><td>180</td><td>18%</td><td>82%</td></tr>
+              <tr><td>Payments</td><td>96</td><td>45%</td><td>30%</td></tr>
+              <tr><td>Onboarding and services</td><td>24</td><td>2%</td><td>−10%</td></tr>
+              <tr class="tot"><td>Total</td><td>300</td><td>24%</td><td>58%</td></tr>
+            </tbody>
+            <caption>Payments: $3.2B of card volume processed. FieldLine charges contractors about 3.0% and pays about 2.1% to card issuers and networks.</caption>
+          </table></div>
+        </div>
+        <textarea id="n-3-1" aria-label="Your notes for case 3 question 1" placeholder="Structure, then explain the 58%"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">In vertical software the subscription is often the hook and payments are the profit pool. I need to know how much value sits in each and how durable it is.</p>
+          <ol>
+            <li><b>Market.</b> How much of the market is left to win among fragmented contractors? Most HVAC work is repair and replacement, which customers can't put off. New construction is the cyclical part.</li>
+            <li><b>Retention by segment.</b> Small contractors churn; larger ones stay.</li>
+            <li><b>How it makes money.</b> How many customers use payments, the take rate, and other add-ons.</li>
+            <li><b>Real profitability.</b> Stock comp, capitalised R&amp;D, and how far margins can rise under a sponsor.</li>
+            <li><b>Deal.</b> The premium, what we need to believe, and who buys it from us.</li>
+          </ol>
+          <div class="math">
+            <p>Payments are booked gross. Of the $96M, about 2.1% × $3.2B = <b>$67M</b> goes straight to issuers and networks.</p>
+            <p>Net revenue = 300 − 67 = $233M. Gross profit is $174M either way. <b>Gross margin on net revenue ≈ 75%.</b> Subscription alone runs at 82%, which is healthy.</p>
+            <p>The $2.4B price is 8.0x gross revenue, <b>10.3x net revenue</b> and 13.8x gross profit. Always value on net revenue or gross profit.</p>
+          </div>
+          <p>Payments economics are real but of lower quality. They depend on volume, are exposed to interchange regulation, and face price competition.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q2</span>Is 118% net retention best in class?</h3>
+        <p class="ask">"Management calls its 118% net revenue retention best in class. Do you agree?"</p>
+        <div class="ex">
+          <h4>Exhibit 3B · Retention by customer size (subscription plus payments revenue)</h4>
+          <div class="scroll"><table class="d stack">
+            <thead><tr><th>Segment</th><th>Customers</th><th>Share of revenue</th><th>Gross retention</th><th>Net retention</th><th>Uses payments</th></tr></thead>
+            <tbody>
+              <tr><td>Fewer than 5 technicians</td><td>14,000</td><td>30%</td><td>78%</td><td>104%</td><td>25%</td></tr>
+              <tr><td>5–20 technicians</td><td>5,500</td><td>40%</td><td>88%</td><td>120%</td><td>45%</td></tr>
+              <tr><td>More than 20 technicians</td><td>1,300</td><td>30%</td><td>94%</td><td>128%</td><td>60%</td></tr>
+            </tbody>
+            <caption>Payment volume growth of 45% breaks down as: new customers using payments +22 points, more jobs per customer +5 points, higher average ticket +18 points. Ticket sizes rose after HVAC equipment prices jumped with the 2025 refrigerant transition.</caption>
+          </table></div>
+        </div>
+        <textarea id="n-3-2" aria-label="Your notes for case 3 question 2" placeholder="Decompose the 118%"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Weighted gross retention = 0.3 × 78 + 0.4 × 88 + 0.3 × 94 = <b>86.8%</b>. About 13% of revenue leaves every year.</p>
+            <p>Weighted net retention = 0.3 × 104 + 0.4 × 120 + 0.3 × 128 = 117.6%.</p>
+            <p>Ticket inflation: last year's payments revenue was about $66M, and 18 points of ticket growth added about $12M. That is roughly 5 of the 24 points of total growth, <b>a one-time step-up</b> that disappears once the 2026 numbers lap it.</p>
+          </div>
+          <ul>
+            <li><b>Net retention is flattered.</b> It includes payments, which grow with ticket prices rather than with customers buying more.</li>
+            <li><b>Gross retention is the real story, and it is weak.</b> The smallest segment loses 22% a year because small contractors fail or switch on price.</li>
+            <li><b>These are two businesses.</b> A sticky mid-to-large-contractor franchise (88–94% gross retention, 45–60% using payments) and a churning tail of small contractors. The plan: move the small tail to cheap self-serve, focus sales effort on larger contractors, and push payments adoption from 45% towards 70% in the middle segment.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q3</span>Which EBITDA?</h3>
+        <p class="ask">"Adjusted EBITDA is $60M. What EBITDA would you underwrite, and what does that make the price?"</p>
+        <textarea id="n-3-3" aria-label="Your notes for case 3 question 3" placeholder="Strip out the adjustments"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Adjusted EBITDA $60M (20%) − stock comp $24M = $36M (12%) − capitalised R&amp;D $18M = <b>$18M of cash EBITDA (6%)</b>.</p>
+            <p>$2.4B is 40x adjusted EBITDA and about 67x after stock comp.</p>
+          </div>
+          <ul>
+            <li><b>Stock comp is real.</b> In a take-private it gets replaced by cash retention and a management equity plan. Assume much of it becomes a cash cost.</li>
+            <li><b>Capitalised R&amp;D moves developer salaries below EBITDA</b>, into capex. The cash still leaves.</li>
+            <li><b>Offset:</b> customers pre-pay annual plans, so deferred revenue builds and cash collected runs ahead of revenue. Growth here generates working capital rather than absorbing it.</li>
+            <li><b>So this is not an EBITDA purchase.</b> It is a bet on revenue growth plus margin expansion under a sponsor: cut sales spend on small contractors, raise R&amp;D productivity, simplify G&amp;A, and target 30%+ margins in three to four years.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q4</span>Returns</h3>
+        <p class="ask">"Revenue compounds at 17% for five years, margins reach 30%, and we exit at 20x EBITDA. We borrow $750M and accumulate $300M of cash over the hold. What's the multiple of money? What would it take to reach 2.5x?"</p>
+        <textarea id="n-3-4" aria-label="Your notes for case 3 question 4" placeholder="Exit EBITDA, exit equity, MOIC"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Revenue: 300 × 1.17<sup>5</sup> ≈ 300 × 2.19 = $658M. EBITDA at 30% ≈ <b>$197M</b>.</p>
+            <p>Exit EV: 197 × 20 ≈ $3.95B. Equity out: 3.95 − 0.75 + 0.30 = $3.50B.</p>
+            <p>Equity in: 2.40 − 0.75 = $1.65B. <b>MOIC ≈ 2.1x, about 16% IRR.</b></p>
+            <p>For 2.5x: equity out = $4.13B, so exit EV ≈ $4.58B. That needs about 23x on $197M, or roughly 35% margins at 20x.</p>
+          </div>
+          <p>Notice how much rides on things we don't control. A 20x exit multiple for a company growing about 15% is generous. If the market re-rates software to 15x, the deal returns about 1.5x.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q5</span>Recommendation</h3>
+        <p class="ask">"The board wants an answer this week. Sign at $2.4B?"</p>
+        <textarea id="n-3-5" aria-label="Your notes for case 3 question 5" placeholder="Sign, counter or walk"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">Counter at about $2.1B and walk above $2.3B, unless diligence on the 5–20 technician segment clears two bars.</p>
+          <ul>
+            <li><b>The bars:</b> cohort gross retention of at least 90% for contractors with more than 5 technicians, and payments adoption above 60% in new cohorts.</li>
+            <li><b>Why not $2.4B.</b> The premium already pays for the margin plan, the payments ramp and a 20x exit. About a fifth of current growth is non-repeatable ticket inflation, and 30% of revenue churns heavily.</li>
+            <li><b>Why it is still interesting.</b> FieldLine is the system of record for larger contractors, who are sticky and under-monetised. Payments adoption and add-ons (consumer financing, insurance, payroll) give it room to grow, and the cost base has plenty of room for a sponsor to cut.</li>
+            <li><b>Sizing the payments upside honestly.</b> Taking adoption from 33% to 60% of customers adds about $20–25M of net payments gross profit. That is valuable, but alone it cannot justify the price.</li>
+          </ul>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="wrap-up">
+      <div><h4>Where candidates go wrong</h4><ul><li>Valuing the business on gross revenue.</li><li>Praising 118% net retention without looking at 87% gross retention.</li><li>Treating ticket inflation as growth.</li><li>Accepting adjusted EBITDA with stock comp and capitalised R&amp;D added back.</li></ul></div>
+      <div><h4>Accounting check</h4><ul><li>ASC 606 principal versus agent: a merchant of record books payments gross. An agent books them net.</li><li>Capitalised software (ASC 350-40) shows up as capex and amortisation, both below EBITDA.</li><li>Sales commissions are capitalised and spread over the contract (ASC 340-40), so EBITDA runs ahead of cash in fast growth.</li><li>Billings = revenue + change in deferred revenue.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 4 ============ -->
+<section class="band case" id="case-4" style="--c:var(--green)">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <p class="tag"><i></i>Case 4 · Healthcare services · secondary buyout</p>
+        <h2>Summit GI Partners</h2>
+        <div class="prompt">
+          <p>"A mid-market sponsor spent five years building Summit GI: <b>210 gastroenterologists</b> across Colorado, Arizona and Texas, <b>22 ambulatory surgery centres</b>, plus in-house anesthesia and pathology. The banker's book shows <b>$130M of pro forma adjusted EBITDA</b> and guides to <b>15x, about $1.95B</b>. Should we bid?"</p>
+        </div>
+      </div>
+      <aside class="facts">
+        <dl>
+          <dt>Revenue</dt><dd>$650M LTM</dd>
+          <dt>Payer mix</dt><dd>Commercial 58%, Medicare 32%, Medicaid 7%, self-pay 3%</dd>
+          <dt>Structure</dt><dd>Sponsor owns a management services organisation (MSO); physicians own the medical practices</dd>
+          <dt>Physicians</dt><dd>120 partners with rolled equity (70 come off their lock-ups in 18 months); 90 employed doctors with no equity</dd>
+          <dt>Platform built</dt><dd>Practices bought at about 7x on average</dd>
+        </dl>
+        <p class="primer">Background reading in the primer: <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#hc-ppm">Physician practice management &amp; ambulatory surgery</a> and <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#hc-payor">Managed care</a>.</p>
+        <div class="clock"><output id="clk-4">35:00</output><button type="button" data-clock="4">Start clock</button></div>
+      </aside>
+    </div>
+
+    <div class="track">
+      <div class="q">
+        <h3><span>Q1</span>Structure</h3>
+        <p class="ask">"What would you need to get comfortable with?"</p>
+        <div class="ex">
+          <h4>Exhibit 4A · Revenue and EBITDA by business line, LTM ($M)</h4>
+          <div class="scroll"><table class="d stack">
+            <thead><tr><th>Line</th><th>Revenue</th><th>EBITDA</th></tr></thead>
+            <tbody>
+              <tr><td>Professional fees (after physician pay)</td><td>300</td><td>20</td></tr>
+              <tr><td>Surgery centre facility fees</td><td>190</td><td>45</td></tr>
+              <tr><td>Anesthesia</td><td>95</td><td>22</td></tr>
+              <tr><td>Pathology and lab</td><td>45</td><td>9</td></tr>
+              <tr><td>Infusion and other</td><td>20</td><td>4</td></tr>
+              <tr><td>MSO overhead</td><td>—</td><td>(8)</td></tr>
+              <tr class="tot"><td>Total</td><td>650</td><td>92</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <textarea id="n-4-1" aria-label="Your notes for case 4 question 1" placeholder="Your structure"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">In a physician platform the doctors are the asset and they can leave. Most of the profit sits in surgery centres and ancillary services that rest on payer and regulatory tolerance. Durability is the whole question.</p>
+          <ol>
+            <li><b>Demand and reimbursement.</b> Volume drivers: an ageing population, and screening starting at 45 since 2021. Price drivers: payer mix, Medicare fee-schedule pressure, and the shift of procedures from hospitals to surgery centres, which helps.</li>
+            <li><b>Physician alignment.</b> How pay is set, who holds equity, when lock-ups expire, attrition and recruiting.</li>
+            <li><b>Where the profit sits.</b> Exhibit 4A: surgery centres and ancillaries earn about $80M of the $100M before overhead. Professional fees earn only $20M. Ancillaries rely on in-office exceptions to the Stark law, and anesthesia billing draws payer scrutiny.</li>
+            <li><b>Quality of EBITDA and cash.</b> Pro forma adjustments, billing and collections, days sales outstanding.</li>
+            <li><b>The roll-up engine.</b> Acquisition pipeline, purchase multiples, integration.</li>
+            <li><b>Regulation.</b> Rules against companies employing doctors directly (corporate practice of medicine), the FTC's 2023 suit over U.S. Anesthesia Partners' Texas roll-up, state laws requiring notice of healthcare deals, local market share.</li>
+          </ol>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q2</span>The $130M</h3>
+        <p class="ask">"Walk through the bridge. What do you underwrite?"</p>
+        <div class="ex">
+          <h4>Exhibit 4B · EBITDA bridge ($M)</h4>
+          <div class="scroll"><table class="d">
+            <thead><tr><th>Item</th><th>$M</th></tr></thead>
+            <tbody>
+              <tr><td>Reported LTM EBITDA (after physician pay)</td><td>92</td></tr>
+              <tr><td>+ Full year of 6 practices bought in 2025</td><td>18</td></tr>
+              <tr><td>+ Payer rate increases (being negotiated)</td><td>12</td></tr>
+              <tr><td>+ Run-rate of 2 surgery centres opened in 2025</td><td>8</td></tr>
+              <tr class="tot"><td>Pro forma adjusted EBITDA</td><td>130</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <textarea id="n-4-2" aria-label="Your notes for case 4 question 2" placeholder="Accept, haircut or reject each line"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <ul>
+            <li><b>Acquired practices, +$18M.</b> Standard, so accept it, but only after a quality-of-earnings review. Haircut for pay normalisation and attrition: about <b>$15M</b>.</li>
+            <li><b>Payer increases, +$12M.</b> Not signed, so <b>exclude</b>. If the seller believes in them, pay for them through an earn-out.</li>
+            <li><b>New surgery centres, +$8M.</b> Still ramping. Credit half at most, about <b>$4M</b>, or value them separately.</li>
+          </ul>
+          <div class="math">
+            <p>Underwritable ≈ 92 + 15 + 4 = <b>$111M</b>, so $1.95B is 17.6x.</p>
+            <p>Physician risk: 70 partners come off lock-ups soon and attrition is already 9%. If keeping them takes back $120k each of the pay they gave up at sale: 70 × $0.12M = $8.4M, leaving about <b>$103M (19x)</b>.</p>
+          </div>
+          <p>Background: at acquisition, doctors accept lower pay (the "scrape", often 20–30% of what they earned before) in exchange for cash and equity. The scrape becomes MSO EBITDA, and the buyer pays about 7x for it. When lock-ups end, the scrape is up for renegotiation.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q3</span>EBITDA is an opinion, cash is a fact</h3>
+        <p class="ask">"EBITDA has grown nicely. Now look at this. What's going on?"</p>
+        <div class="ex">
+          <h4>Exhibit 4C · Operating trends</h4>
+          <div class="scroll"><table class="d">
+            <thead><tr><th>Metric</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+            <tbody>
+              <tr><td>Same-practice revenue growth</td><td>8%</td><td>7%</td><td>4%</td><td>2%</td></tr>
+              <tr><td>Colonoscopies per physician</td><td>1,850</td><td>1,900</td><td>1,860</td><td>1,790</td></tr>
+              <tr><td>Days sales outstanding</td><td>38</td><td>40</td><td>46</td><td>55</td></tr>
+              <tr><td>Operating cash flow ÷ EBITDA</td><td>85%</td><td>80%</td><td>66%</td><td>52%</td></tr>
+              <tr><td>Physician attrition</td><td>3%</td><td>4%</td><td>6%</td><td>9%</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <textarea id="n-4-3" aria-label="Your notes for case 4 question 3" placeholder="Explain the cash gap and size it"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>One day of sales ≈ 650 ÷ 365 ≈ $1.8M. DSO up 17 days ≈ <b>$30M</b> of cash stuck in receivables.</p>
+            <p>If cash conversion returned to 80%: 92 × (0.80 − 0.52) ≈ <b>$26M</b> of "EBITDA" that hasn't turned into cash.</p>
+          </div>
+          <ul>
+            <li><b>Possible causes, roughly most to least worrying:</b> revenue booked too aggressively (contractual allowances and implicit price concessions set too low), rising denials (anesthesia claims especially), billing problems after acquisitions (acquired doctors not yet credentialed with payers, system migrations), or a mix shift towards slower payers.</li>
+            <li><b>Diligence:</b> receivables ageing over 90 and 120 days; denial rates by payer and service line; a monthly comparison of cash collected against net revenue booked; a look-back test of what was eventually collected on revenue booked 12–18 months ago.</li>
+            <li><b>Implication:</b> if a few percent of revenue is overstated, it drops almost entirely to EBITDA. True EBITDA could be closer to <b>$90M</b>. Meanwhile same-practice growth has slowed from 8% to 2%. The roll-up has been hiding a slowing core.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q4</span>Curveball: blood tests and anesthesia</h3>
+        <p class="ask">"Blood-based colorectal screening was FDA-approved in 2024, and stool DNA tests keep gaining share. Separately, commercial payers keep testing limits on separately billed anesthesia for routine screening colonoscopies. How do these change your view?"</p>
+        <textarea id="n-4-4" aria-label="Your notes for case 4 question 4" placeholder="Direction, size, what to diligence"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <ul>
+            <li><b>Non-invasive tests cut both ways.</b> They substitute for some average-risk screening colonoscopies, the highest-volume and most routine procedure, with high surgery-centre and anesthesia attach. But a positive result leads to a diagnostic colonoscopy, and many eligible adults are not up to date on screening, so participation can rise. Net: modestly negative for volume near term. Colonoscopies per physician are already falling (1,900 to 1,790).</li>
+            <li><b>Diligence:</b> the split of screening, diagnostic and surveillance procedures; referral flows from positive non-invasive tests; trends by payer.</li>
+          </ul>
+          <div class="math">
+            <p>Anesthesia is $22M of $92M EBITDA (24%). Suppose half of anesthesia revenue is commercial screening and payers cut it 30%: 95 × 50% × 30% ≈ $14M of revenue, nearly all of which drops to EBITDA. That is about <b>$12–14M, or 13–15% of EBITDA, from one payer policy</b>.</p>
+          </div>
+          <p class="key">The best answers connect this to Q3. Rising denials could already be showing up in DSO.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q5</span>Recommendation</h3>
+        <p class="ask">"Give me your call."</p>
+        <textarea id="n-4-5" aria-label="Your notes for case 4 question 5" placeholder="Bid or pass, price, structure"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">Pass at $1.95B. The seller has already captured the roll-up arbitrage, and we would be paying 15x for EBITDA of which perhaps $90–100M is real.</p>
+          <ul>
+            <li><b>The arbitrage, explained.</b> Buy a practice with $10M of EBITDA at 7x ($70M) and it is worth about $130M inside a 13x platform: roughly $60M of value per deal. That only works on a stable platform, with clean billing, doctors who stay and organic growth.</li>
+            <li><b>If we engage:</b> bid 12–13x on about $95–100M of cash-backed EBITDA, so roughly $1.2–1.3B. Put payer increases into an earn-out. Create a new equity pool for the 90 employed doctors, re-sign the partners as a condition of closing, and plan a billing fix in the first 100 days.</li>
+            <li><b>What would make it attractive:</b> the look-back shows cash collections are clean, attrition is concentrated in a few acquired practices, and the acquisition pipeline at 7–8x is deep enough for us to run the arbitrage again.</li>
+          </ul>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="wrap-up">
+      <div><h4>Where candidates go wrong</h4><ul><li>Underwriting unsigned payer increases.</li><li>Ignoring the gap between EBITDA growth and cash.</li><li>Forgetting that doctors can leave when lock-ups expire.</li><li>Missing that ancillaries and surgery centres, not physician fees, are where the profit is.</li></ul></div>
+      <div><h4>Accounting check</h4><ul><li>ASC 606: healthcare revenue is booked net of contractual allowances and implicit price concessions, which are estimates.</li><li>The MSO consolidates the physician-owned practices as variable interest entities because it controls their economics.</li><li>Physician pay sits above EBITDA. Earn-outs are remeasured through the P&amp;L, a common add-back.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE 5 ============ -->
+<section class="band case" id="case-5" style="--c:var(--black)">
+  <div class="wrap">
+    <div class="chead">
+      <div>
+        <p class="tag"><i></i>Case 5 · Food ingredients · corporate carve-out</p>
+        <h2>Kestrel Ingredients</h2>
+        <div class="prompt">
+          <p>"A large US packaged-food company wants to sell its specialty ingredients division: emulsifiers, texturants, and natural flavours and colours. It sells to other food and drink makers and to the parent's own brands. The division has never operated on its own. The banker says: <b>$1.5B revenue, $300M segment EBITDA, 14x, $4.2B</b>. The parent wants certainty and speed. How do you approach it?"</p>
+        </div>
+      </div>
+      <aside class="facts">
+        <dl>
+          <dt>Plants</dt><dd>8, about 62% utilised</dd>
+          <dt>Capex</dt><dd>Averaged $38M a year for four years against $70M of D&amp;A; normal maintenance is about $55M</dd>
+          <dt>Deferred maintenance</dt><dd>$80M (engineering survey)</dd>
+          <dt>Peers</dt><dd>Specialty ingredient companies trade around 13–16x</dd>
+        </dl>
+        <p class="primer">Background reading in the primer: <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#mat-specchem">Specialty chemicals</a> and <a href="https://claude.ai/artifact/LMtbCLocAatLn7eJSCGFgu#cons-food">Packaged food</a>.</p>
+        <div class="clock"><output id="clk-5">35:00</output><button type="button" data-clock="5">Start clock</button></div>
+      </aside>
+    </div>
+
+    <div class="track">
+      <div class="q">
+        <h3><span>Q1</span>Why carve-outs are different</h3>
+        <p class="ask">"What's different about buying a division rather than a standalone company? Lay out your approach."</p>
+        <textarea id="n-5-1" aria-label="Your notes for case 5 question 1" placeholder="Your structure"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <p class="key">Carve-outs are where private equity can buy below intrinsic value, because complexity keeps competitors away. That only works if you price the complexity correctly.</p>
+          <ol>
+            <li><b>True standalone EBITDA.</b> Replace the parent's allocations with real costs. Count the scale benefits we lose (purchasing, insurance, shared sites and sales teams).</li>
+            <li><b>Separation.</b> What the transition services agreement (TSA) covers and for how long, IT and ERP cutover, one-time costs, and which people come with the business (leadership, key flavourists).</li>
+            <li><b>Entanglements.</b> The supply agreement with the parent, shared customers, and who owns formulations and intellectual property.</li>
+            <li><b>Under-investment.</b> A parent that saw the division as non-core starved its capex, R&amp;D and sales effort. That is both a cost and an opportunity.</li>
+            <li><b>Upside.</b> Pricing, plant footprint, focus, M&amp;A in a fragmented niche, and a management team with equity.</li>
+            <li><b>Price and structure.</b> Use the seller's need for certainty to win terms, not just price.</li>
+          </ol>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q2</span>Standalone EBITDA</h3>
+        <p class="ask">"Get me to the real EBITDA and the real price."</p>
+        <div class="ex">
+          <h4>Exhibit 5A · Segment results, LTM</h4>
+          <div class="scroll"><table class="d stack">
+            <thead><tr><th>Customer group</th><th>Revenue ($M)</th><th>Segment EBITDA ($M)</th><th>Margin</th></tr></thead>
+            <tbody>
+              <tr><td>Third-party customers</td><td>1,050</td><td>255</td><td>24.3%</td></tr>
+              <tr><td>Parent's brands (cost-plus pricing)</td><td>450</td><td>45</td><td>10.0%</td></tr>
+              <tr class="tot"><td>Total</td><td>1,500</td><td>300</td><td>20.0%</td></tr>
+            </tbody>
+            <caption>Segment EBITDA excludes all corporate overhead. The parent estimates standalone costs at $20M.</caption>
+          </table></div>
+        </div>
+        <div class="ex">
+          <h4>Exhibit 5B · Our advisor's standalone cost build ($M a year)</h4>
+          <div class="scroll"><table class="d">
+            <thead><tr><th>Function</th><th>Cost</th></tr></thead>
+            <tbody>
+              <tr><td>Finance, tax, treasury, audit</td><td>12</td></tr>
+              <tr><td>IT: ERP, infrastructure, cybersecurity</td><td>14</td></tr>
+              <tr><td>HR, payroll, benefits</td><td>5</td></tr>
+              <tr><td>Legal, compliance, regulatory</td><td>4</td></tr>
+              <tr><td>Insurance, board, executive team</td><td>7</td></tr>
+              <tr class="tot"><td>Recurring standalone costs</td><td>42</td></tr>
+            </tbody>
+            <caption>One-time separation costs (ERP cutover, TSA fees, rebranding, permits): about $90M over two years. Losing the parent's purchasing scale on about $600M of raw materials costs about 1%.</caption>
+          </table></div>
+        </div>
+        <textarea id="n-5-2" aria-label="Your notes for case 5 question 2" placeholder="Standalone EBITDA and effective multiple"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Segment EBITDA 300 − standalone costs 42 − lost purchasing scale 6 = <b>$252M</b>.</p>
+            <p>One-time cash: separation $90M + deferred maintenance $80M = $170M, effectively added to the price.</p>
+            <p>$4.2B ÷ 252 = 16.7x. All-in, ($4.2B + $0.17B) ÷ 252 = <b>17.3x</b>, against peers at 13–16x, before any discount for carve-out risk.</p>
+          </div>
+          <ul>
+            <li>The parent's $20M estimate is the classic gap. Allocations cover what the parent already pays for, not what a standalone company must build.</li>
+            <li>Capex at 0.5x D&amp;A for four years flatters the parent's free cash flow and leaves us the bill. Normal maintenance of $55M a year also sets cash conversion at about 78% ((252 − 55) ÷ 252), not the 85%+ the book implies.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q3</span>The supply agreement</h3>
+        <p class="ask">"The draft supply agreement has the parent buying at today's cost-plus prices for three years, with no volume commitment after that. What's at stake?"</p>
+        <textarea id="n-5-3" aria-label="Your notes for case 5 question 3" placeholder="Value at risk, what you'd ask for"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <ul>
+            <li><b>Lost volume costs contribution margin, not average margin.</b> The parent's business earns 10% EBITDA after carrying its share of fixed plant costs. If it leaves, those fixed costs stay. With variable costs of about 75%, contribution margin is about 25%.</li>
+          </ul>
+          <div class="math">
+            <p>Lose all $450M: 25% × 450 ≈ <b>−$112M</b>, not −$45M. With two plant closures (about $30M saved): ≈ −$80M, about <b>30% of standalone EBITDA</b>. Utilisation would drop from 62% towards 45%.</p>
+            <p>At a 13x exit, that is about $1.0B of exit value. At 5.5x leverage, a 30% EBITDA hit takes leverage to about 8x.</p>
+          </div>
+          <ul>
+            <li><b>Read the parent's incentive.</b> Cost-plus at 10% is cheap compared with the 24% third parties pay. After year three the parent will either demand the same deal or dual-source.</li>
+            <li><b>Our protection:</b> switching costs are high. Reformulating takes 12–24 months, needs sensory testing and can change labels. Ask what share of the parent's volume runs on our proprietary formulations.</li>
+            <li><b>Ask for:</b> a 7-year term with take-or-pay volume floors stepping down (for example 100%, then 85%, then 70%), prices indexed to inputs and margin moving towards cost-plus 15%.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q4</span>Curveball: certainty has a price</h3>
+        <p class="ask">"The parent offers $250M off the price if we drop the volume floor entirely. Take it?"</p>
+        <textarea id="n-5-4" aria-label="Your notes for case 5 question 4" placeholder="Expected value versus tail risk"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <div class="math">
+            <p>Downside if the parent leaves: about $1.0B of exit value (from Q3). Breakeven probability ≈ 250 ÷ 1,000 = <b>25%</b>, ignoring time value.</p>
+          </div>
+          <ul>
+            <li><b>Expected value alone is close.</b> If you believe switching is hard, the probability may be under 25% and the discount looks tempting.</li>
+            <li><b>Levered equity is non-linear.</b> The downside doesn't just lower returns. It can take leverage to 8x and wipe out the equity. Pay to remove tail risks that threaten the capital structure, even when expected value is roughly neutral.</li>
+            <li><b>Lenders and exit buyers price it too.</b> Contracted volume supports more debt and a higher exit multiple. Without it, both haircut a 30% customer.</li>
+            <li><b>Best answer: decline, then trade.</b> Offer a smaller price concession (say $75–100M) for a 5-year floor stepping down, or accept the price cut but require an exclusivity clause on our proprietary formulations.</li>
+          </ul>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <h3><span>Q5</span>Bid and plan</h3>
+        <p class="ask">"What's your bid, and how do we make money?"</p>
+        <textarea id="n-5-5" aria-label="Your notes for case 5 question 5" placeholder="Price, plan, returns"></textarea>
+        <details><summary>Show a strong answer</summary><div class="ans">
+          <ul>
+            <li><b>Value creation to about $335M of EBITDA by year five:</b> price third-party products properly (+2 points on $1,050M ≈ $21M, since the parent's sales team was under-sized and under-motivated); consolidate eight plants to six or seven (about $20–25M); rebuild purchasing scale and trim SG&amp;A; grow third-party volume. Then bolt on flavour and colour specialists at 10–12x in a fragmented market.</li>
+          </ul>
+          <div class="math">
+            <p>Bid $3.1B (about 12.3x the $252M). Debt 5.5 × 252 ≈ $1.39B. Equity = 3.1 + 0.17 one-time − 1.39 = <b>$1.88B</b>.</p>
+            <p>Exit: 335 × 14 = $4.69B, less about $1.0B of remaining debt = $3.69B → <b>about 2.0x, roughly 15% IRR</b>, before M&amp;A.</p>
+            <p>At the $4.2B ask: equity ≈ $2.98B, so about 1.24x. No.</p>
+          </div>
+          <p class="key">Bid $3.1–3.2B and go to about $3.4B only with a 5–7 year volume floor and the parent funding part of the separation. Lead with certainty: committed financing, a fast close and a clean TSA. That is what this seller values.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="wrap-up">
+      <div><h4>Where candidates go wrong</h4><ul><li>Accepting the parent's estimate of standalone costs.</li><li>Valuing lost volume at average margin instead of contribution margin.</li><li>Forgetting under-invested capex and one-time separation cash.</li><li>Judging tail risk on expected value alone in a levered deal.</li></ul></div>
+      <div><h4>Accounting check</h4><ul><li>Carve-out financials are often prepared on a "carve-out basis" with allocated costs. They rarely match standalone economics.</li><li>Intercompany sales are eliminated in the parent's consolidated accounts. After the sale they become third-party revenue at contract prices.</li><li>Under-spending on capex shows up in free cash flow, not EBITDA. Compare capex with D&amp;A over several years.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Companies, figures and exhibits are invented for practice. Market facts and precedents mentioned in answers are general and approximate. Notes you type are saved only in this browser.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  const areas = document.querySelectorAll('textarea[id^="n-"]');
+  areas.forEach(t => {
+    const saved = store.get('pecase:' + t.id);
+    if (saved) t.value = saved;
+    t.addEventListener('input', () => store.set('pecase:' + t.id, t.value));
+  });
+
+  const btn = document.getElementById('reveal-all');
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.case details').forEach(d => { d.open = on; });
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Hide all answers' : 'Reveal all answers';
+  });
+
+  const timers = {};
+  const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  document.querySelectorAll('button[data-clock]').forEach(b => {
+    const id = b.dataset.clock;
+    const out = document.getElementById('clk-' + id);
+    timers[id] = { left: 35*60, h: null };
+    b.addEventListener('click', () => {
+      const t = timers[id];
+      if (t.h) { clearInterval(t.h); t.h = null; b.textContent = 'Resume'; return; }
+      if (t.left <= 0) { t.left = 35*60; }
+      b.textContent = 'Pause';
+      t.h = setInterval(() => {
+        t.left -= 1;
+        out.textContent = fmt(Math.max(t.left,0));
+        if (t.left <= 0) { clearInterval(t.h); t.h = null; b.textContent = 'Restart'; out.textContent = 'Time'; }
+      }, 1000);
+    });
+  });
+}
+</script>
+</body>
+</html>
