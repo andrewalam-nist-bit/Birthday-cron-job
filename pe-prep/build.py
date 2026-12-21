@@ -92,7 +92,7 @@ def hero(sectors):
     <div class="top">
       <div>
         <h1>US industry primer</h1>
-        <p class="lede">Every sector a mega-cap private equity interviewer can throw at you, taken down to the sub-industry: how each makes money, the shape of its P&amp;L, cash flow and balance sheet, the metrics and multiples that matter, who wins and why, and what a buyout investor looks for.</p>
+        <p class="lede">This covers every sector a mega-cap private equity interviewer is likely to raise, broken down to the sub-industry. For each one you will learn how it makes money, what its P&amp;L, cash flow and balance sheet look like, which metrics and multiples matter, the tailwinds and headwinds it faces, who wins and why, and what a buyout investor looks for.</p>
       </div>
       <div class="nums">
         <div><b>{len(sectors)}</b><span>sectors</span></div>
@@ -102,10 +102,10 @@ def hero(sectors):
     </div>
     <div class="map" aria-label="Typical EV to EBITDA by sub-industry">
       <h2>Where every industry trades</h2>
-      <p class="sub-t">Each station is a sub-industry at the midpoint of its typical EV / EBITDA range. Each line runs from a sector's cheapest industry to its richest. Select a station to jump to it.</p>
+      <p class="sub-t">Each station marks a sub-industry at the midpoint of its typical EV / EBITDA range, and each line runs from a sector's cheapest industry to its most expensive. Select a station to jump to that industry.</p>
       {"".join(rows)}
       <div class="axis"><span></span><div class="ticks">{ticks}</div></div>
-      <p class="foot">Approximate through-cycle ranges for US public companies and buyouts. Midpoints above 30x are shown at 30x. Banks, insurers, real estate and oil producers are mostly valued on P/E, book value, cap rates or reserves, so some sub-industries have no station.</p>
+      <p class="foot">These are approximate ranges across a full cycle for US public companies and buyouts, and any midpoint above 30x is drawn at 30x. Some sub-industries have no station because the market values them on something other than EBITDA. Banks and insurers trade on earnings and book value, real estate on cap rates, and oil producers on their reserves.</p>
     </div>
   </div>
 </header>
@@ -124,13 +124,13 @@ def compare(sectors):
     return f'''<section class="band cmp" id="compare">
   <div class="wrap">
     <h2>Compare every sub-industry</h2>
-    <p class="lede">All the benchmarks in one table. Select a column heading to sort, or type to filter by sector, industry or any value.</p>
+    <p class="lede">Here are all the benchmarks in one table. Select a column heading to sort it, or type in the box to filter by sector, industry or any value.</p>
     <div class="tools"><input id="cmp-q" type="search" placeholder="Filter, e.g. software, negative, Very high" aria-label="Filter industries"><span class="count" id="cmp-n"></span></div>
     <div class="scroll"><table class="all" id="cmp-t">
       <thead><tr><th><button type="button" data-k="0">Sector</button></th><th><button type="button" data-k="1">Sub-industry</button></th>{heads}</tr></thead>
       <tbody>{"".join(rows)}</tbody>
     </table></div>
-    <p class="hint">Numeric columns sort by the first number in each cell. Valuation mixes metrics (EBITDA, P/E, book value, cap rate), so read it alongside the metric named.</p>
+    <p class="hint">Number columns sort by the first number in each cell. The valuation column mixes metrics, such as EBITDA multiples, P/E, book value and cap rates, so always read the number together with the metric it names.</p>
   </div>
 </section>
 '''
@@ -181,6 +181,49 @@ SCRIPT = r'''<script>
 </script>'''
 
 
+def merge_winds(frag, sid):
+    """Insert tailwind/headwind blocks from winds/<sid>.html into the sector fragment."""
+    p = ROOT / "winds" / f"{sid}.html"
+    if not p.exists():
+        print(f"no winds for {sid}", file=sys.stderr)
+        return frag
+    w = p.read_text()
+    blocks = {}
+    for m in re.finditer(r'<div class="winds" data-for="([^"]+)">', w):
+        start, depth, i = m.start(), 0, m.start()
+        for t in re.finditer(r"<div\b|</div>", w[start:]):
+            depth += 1 if t.group(0).startswith("<div") else -1
+            if depth == 0:
+                i = start + t.end()
+                break
+        blocks[m.group(1)] = w[start:i].replace(f' data-for="{m.group(1)}"', "")
+    if sid in blocks:
+        b = blocks.pop(sid).replace('class="winds"', 'class="winds sw"', 1)
+        frag = frag.replace('<h3>Sub-industries at a glance</h3>', b + '\n    <h3>Sub-industries at a glance</h3>', 1)
+    else:
+        print(f"winds: no sector block for {sid}", file=sys.stderr)
+    out, missing = [], []
+    for part in re.split(r'(<article class="sub" id="[^"]+">.*?</article>)', frag, flags=re.S):
+        m = re.match(r'<article class="sub" id="([^"]+)">', part)
+        if m:
+            aid = m.group(1)
+            b = blocks.pop(aid, None)
+            if b is None:
+                missing.append(aid)
+            else:
+                anchor = "<h4>Players and competitive dynamics</h4>"
+                if anchor in part:
+                    part = part.replace(anchor, b + "\n    " + anchor, 1)
+                else:
+                    part = part.replace('<div class="pe">', b + '\n    <div class="pe">', 1)
+        out.append(part)
+    if missing:
+        print(f"winds: missing blocks for {missing}", file=sys.stderr)
+    if blocks:
+        print(f"winds: unused blocks {list(blocks)}", file=sys.stderr)
+    return "".join(out)
+
+
 def main():
     sectors = []
     for sid in ORDER:
@@ -188,12 +231,12 @@ def main():
         if not p.exists():
             print(f"missing {sid}", file=sys.stderr)
             continue
-        sectors.append(parse(p.read_text(), sid))
+        sectors.append(parse(merge_winds(p.read_text(), sid), sid))
     head = (ROOT / "shell_head.html").read_text()
     intro = (ROOT / "shell_intro.html").read_text()
     body = "\n".join(s["html"] for s in sectors)
-    foot = ('<footer class="band"><div class="wrap"><p>Figures are typical, approximate ranges for US public companies and buyouts, '
-            'and are meant for interview preparation, not investment decisions. Company ownership and deal status reflect information '
+    foot = ('<footer class="band"><div class="wrap"><p>The figures here are typical, approximate ranges for US public companies and buyouts. '
+            'They are meant for interview preparation, not investment decisions. Company ownership and deal status reflect what was known '
             'through mid-2026 and change often, so check anything you plan to cite.</p></div></footer>')
     out = head + hero(sectors) + intro + compare(sectors) + body + foot + SCRIPT + "\n</body>\n</html>\n"
     (ROOT / "primer.html").write_text(out)
