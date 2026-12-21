@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT
+  - Everything is in this one file: the styles first, then the content.
+  - To add a link, copy any line that starts with <li> and change the address, the title and the grey note:
+      <li><a href="https://example.com">Title</a> <span class="by">Author or source</span></li>
+  - To add a heading inside a section, copy an <h3> line.
+  - To add a whole section, copy a <section> ... </section> block.
+  - Lines marked "TODO" still need a link.
+  - To preview, open this file in a browser. Save and refresh to see changes.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Alam-Nist</title>
+<meta name="description" content="Andrew Alam-Nist: writings, interesting media and projects.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fffefb;
+    --text: #1b1b1b;
+    --muted: #707070;
+    --line: #d9d6cf;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --text: #e6e3dc;
+      --muted: #96938b;
+      --line: #4a4843;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 18px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.25rem 6rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 3rem;
+  }
+  h2 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 3rem 0 0.9rem;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+    margin: 1.6rem 0 0.3rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0.3rem 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  .by {
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Andrew Alam-Nist</h1>
+
+<!-- ============ WRITINGS ============ -->
+<section>
+  <h2>Writings</h2>
+  <ul>
+    <li><a href="https://fortune.com/2026/04/29/ai-agentic-entry-level-jobs-disappearing-yale-celi-sonnenfeld/">AI won’t kill your job — it will kill the path to your first one</a> <span class="by">Fortune, 2026</span></li>
+    <!-- Put the PDF in the "files" folder with this exact name, or change the address. -->
+    <li><a href="files/senior-thesis.pdf">Senior thesis</a> <span class="by">PDF</span></li>
+  </ul>
+</section>
+
+<!-- ============ INTERESTING MEDIA ============ -->
+<section>
+  <h2>Interesting media</h2>
+
+  <h3>AI</h3>
+  <ul>
+    <li><a href="https://www.cbsnews.com/news/anthropic-ai-safety-transparency-60-minutes/">Dario Amodei on 60 Minutes</a> <span class="by">CBS</span></li>
+    <li><a href="https://darioamodei.com/essay/the-adolescence-of-technology">The Adolescence of Technology</a> <span class="by">Dario Amodei</span></li>
+    <li><a href="https://knightcolumbia.org/content/ai-as-normal-technology">AI as Normal Technology</a> <span class="by">Arvind Narayanan and Sayash Kapoor</span></li>
+    <li><a href="https://press.princeton.edu/books/hardcover/9780691291215/ai-and-political-freedom">AI and Political Freedom</a> <span class="by">Matthew Botvinick</span></li>
+  </ul>
+
+  <h3>Finance</h3>
+  <ul>
+    <li><a href="https://www.berkshirehathaway.com/letters/2014ltr.pdf">2014 shareholder letter</a> <span class="by">Warren Buffett</span></li>
+    <li><a href="https://www.morganstanley.com/im/publication/insights/articles/article_measuringthemoat.pdf">Measuring the Moat</a> <span class="by">Michael Mauboussin</span></li>
+    <!-- TODO: swap in the direct episode link (Invest Like the Best, EP.460). -->
+    <li><a href="https://joincolossus.com/series/invest-like-the-best/">Dan Sundheim on Invest Like the Best</a> <span class="by">Colossus</span></li>
+    <li><a href="https://joincolossus.com/?p=2846">Bill Gurley and Michael Mauboussin on Invest Like the Best</a> <span class="by">Colossus</span></li>
+    <!-- TODO: add the course link: <li><a href="LINK">Restructuring course</a></li> -->
+    <li>Restructuring course</li>
+    <li><a href="https://www.diversionbooks.com/books/caesars-palace-coup">The Caesars Palace Coup</a> <span class="by">Sujeet Indap and Max Frumes</span></li>
+    <li><a href="https://www.simonandschuster.com/books/Pioneering-Portfolio-Management/David-F-Swensen/9781416554035">Pioneering Portfolio Management</a> <span class="by">David Swensen</span></li>
+  </ul>
+
+  <h3>Semiconductors and data centers</h3>
+  <ul>
+    <li><a href="https://jax-ml.github.io/scaling-book/roofline/">All About Rooflines</a> <span class="by">Google, How to Scale Your Model</span></li>
+    <li><a href="https://www.simonandschuster.com/books/Chip-War/Chris-Miller/9781982172008">Chip War</a> <span class="by">Chris Miller</span></li>
+    <li><a href="https://doi.org/10.1007/978-1-4842-8847-4">Understanding Semiconductors: A Technical Guide for Non-Technical People</a> <span class="by">Corey Richard</span></li>
+  </ul>
+
+  <h3>Philosophy</h3>
+  <ul>
+    <li><a href="https://www.penguinrandomhouse.com/books/548174/the-meritocracy-trap-by-daniel-markovits/">The Meritocracy Trap</a> <span class="by">Daniel Markovits</span></li>
+    <li><a href="https://doi.org/10.1007/BF01624156">The Incompatibility of Free Will and Determinism</a> <span class="by">Peter van Inwagen</span></li>
+    <li><a href="https://doi.org/10.1057/9780230283961">Evil and the God of Love</a> <span class="by">John Hick</span></li>
+    <li><a href="https://www.hup.harvard.edu/books/9780674000780">A Theory of Justice</a> <span class="by">John Rawls</span></li>
+    <li><a href="https://classics.mit.edu/Aristotle/politics.html">Politics</a> <span class="by">Aristotle</span></li>
+    <li><a href="https://classics.mit.edu/Aristotle/nicomachaen.html">Nicomachean Ethics</a> <span class="by">Aristotle</span></li>
+  </ul>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section>
+  <h2>Projects</h2>
+  <ul>
+    <!-- TODO: add the link: <li><a href="LINK">M&amp;A group</a></li> -->
+    <li>M&amp;A group</li>
+    <li><a href="https://collections.westminster.org.uk/index.php/gb-2014-ws-02-pub-02-16">Bentham magazine</a> <span class="by">Westminster School archive</span></li>
+    <!-- TODO: add the link: <li><a href="LINK">Shape of Society</a> <span class="by">blog</span></li> -->
+    <li>Shape of Society <span class="by">blog</span></li>
+  </ul>
+
+  <h3>Speaker events</h3>
+  <ul>
+    <!-- To link an event, wrap the name: <a href="LINK">Paul Taubman</a> -->
+    <li>Paul Taubman <span class="by">PJT Partners</span></li>
+    <li>Ajit Nedungadi <span class="by">TA Associates</span></li>
+    <li>Richard Blumenthal <span class="by">US Senator</span></li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
