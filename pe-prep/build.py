@@ -87,6 +87,8 @@ def hero(sectors):
     ticks = "".join(f'<span style="left:{t/AXIS_MAX*100:.1f}%">{t}x</span>' for t in range(0, 31, 5))
     nav = "".join(f'<a href="#{s["id"]}" data-line="{s["line"]}"><i></i>{esc(s["name"])}</a>' for s in sectors)
     nav = '<a href="#how-to-read" data-line="black"><i></i>How to read</a><a href="#compare" data-line="black"><i></i>Compare all</a>' + nav
+    if SOURCES:
+        nav += '<a href="#sources" data-line="black"><i></i>Sources</a>'
     return f'''<header class="band hero">
   <div class="wrap">
     <div class="top">
@@ -119,8 +121,9 @@ def compare(sectors):
         for sub in s["subs"]:
             st = sub["stats"]
             cells = "".join(f"<td>{esc(st.get(l, ''))}</td>" for l in LABELS)
-            rows.append(f'<tr data-line="{s["line"]}"><td><i></i>{esc(s["name"])}</td><td><a href="#{sub["id"]}">{esc(sub["name"])}</a></td>{cells}</tr>')
-    heads = "".join(f'<th><button type="button" data-k="{i+2}">{esc(l)}</button></th>' for i, l in enumerate(LABELS))
+            sz = SIZES.get(sub["id"], "")
+            rows.append(f'<tr data-line="{s["line"]}"><td><i></i>{esc(s["name"])}</td><td><a href="#{sub["id"]}">{esc(sub["name"])}</a></td><td data-v="{bn(sz)}">{esc(sz)}</td>{cells}</tr>')
+    heads = '<th><button type="button" data-k="2">US market size</button></th>' + "".join(f'<th><button type="button" data-k="{i+3}">{esc(l)}</button></th>' for i, l in enumerate(LABELS))
     return f'''<section class="band cmp" id="compare">
   <div class="wrap">
     <h2>Compare every sub-industry</h2>
@@ -130,7 +133,7 @@ def compare(sectors):
       <thead><tr><th><button type="button" data-k="0">Sector</button></th><th><button type="button" data-k="1">Sub-industry</button></th>{heads}</tr></thead>
       <tbody>{"".join(rows)}</tbody>
     </table></div>
-    <p class="hint">Number columns sort by the first number in each cell. The valuation column mixes metrics, such as EBITDA multiples, P/E, book value and cap rates, so always read the number together with the metric it names.</p>
+    <p class="hint">Market size sorts by dollar value and links to its sources in each industry's section. Other number columns sort by the first number in each cell. The valuation column mixes metrics, such as EBITDA multiples, P/E, book value and cap rates, so always read the number together with the metric it names.</p>
   </div>
 </section>
 '''
@@ -146,6 +149,7 @@ SCRIPT = r'''<script>
   const cyc = {'low':1,'moderate':2,'high':3,'very high':4};
   const key = (r, k) => {
     const s = r.cells[k].textContent.trim();
+    if (r.cells[k].dataset.v) return parseFloat(r.cells[k].dataset.v);
     const low = s.toLowerCase();
     for (const c of ['very high','high','moderate','low']) if (low.startsWith(c)) return cyc[c];
     const m = s.replace(/[\u2013\u2014]/g,'-').match(/-?\d+(\.\d+)?/);
@@ -179,6 +183,125 @@ SCRIPT = r'''<script>
   });
 }
 </script>'''
+
+
+def extract(text, cls):
+    """Return {data-for: (attrs, html)} for <div class="CLS" data-for=...> blocks, balanced."""
+    out = {}
+    for m in re.finditer(rf'<div class="{cls}" data-for="([^"]+)"([^>]*)>', text):
+        start, depth, end = m.start(), 0, None
+        for t in re.finditer(r"<div\b|</div>", text[start:]):
+            depth += 1 if t.group(0).startswith("<div") else -1
+            if depth == 0:
+                end = start + t.end()
+                break
+        out[m.group(1)] = (m.group(2), text[start:end])
+    return out
+
+
+def balanced(text, start):
+    """End index of the <div> that opens at text[start]."""
+    depth = 0
+    for t in re.finditer(r"<div\b|</div>", text[start:]):
+        depth += 1 if t.group(0).startswith("<div") else -1
+        if depth == 0:
+            return start + t.end()
+    return len(text)
+
+
+SIZES, SOURCES = {}, {}
+
+
+def bn(short):
+    m = re.search(r"\$\s*([\d.,]+)(?:\s*[–-]\s*\$?([\d.,]+))?\s*(tn|trillion|bn|billion|m\b|million)", short)
+    if not m:
+        return ""
+    lo = float(m.group(1).replace(",", ""))
+    hi = float(m.group(2).replace(",", "")) if m.group(2) else lo
+    v = (lo + hi) / 2  # a range sorts by its midpoint
+    unit = m.group(3)
+    return f"{v * (1000 if unit.startswith('t') else 0.001 if unit.startswith('m') else 1):g}"
+
+
+def merge_detail(frag, sid, names):
+    p = ROOT / "detail" / f"{sid}.html"
+    if not p.exists():
+        print(f"no detail for {sid}", file=sys.stderr)
+        return frag
+    d = p.read_text()
+    sizes, ises, cfs = extract(d, "size"), extract(d, "pl"), extract(d, "pl cf")
+    def clean(block, fid):
+        return block.replace(f' data-for="{fid}"', "", 1)
+    def note(fid, attrs, block):
+        ms = re.search(r'data-short="([^"]+)"', attrs)
+        SIZES[fid] = html.unescape(ms.group(1)) if ms else ""
+        for href, lab in re.findall(r'<a href="([^"]+)">(.*?)</a>', block, re.S):
+            SOURCES.setdefault(sid, []).append((fid, href, lab))
+        return re.sub(r' data-short="[^"]*"', "", clean(block, fid), count=1)
+    if sid in sizes:
+        b = note(sid, *sizes[sid])
+        frag = re.sub(r'(<div class="sec-head">\s*<h2>.*?</h2>\s*<p class="lede">.*?</p>)', lambda m: m.group(1) + "\n    " + b, frag, count=1, flags=re.S)
+    out, missing = [], []
+    for part in re.split(r'(<article class="sub" id="[^"]+">.*?</article>)', frag, flags=re.S):
+        m = re.match(r'<article class="sub" id="([^"]+)">', part)
+        if not m:
+            out.append(part)
+            continue
+        aid = m.group(1)
+        if aid in sizes:
+            b = note(aid, *sizes[aid])
+            part = re.sub(r'(<p class="what">.*?</p>)', lambda mm: mm.group(1) + "\n    " + b, part, count=1, flags=re.S)
+        else:
+            missing.append(aid + ":size")
+        if aid in ises:
+            i = part.find('<div class="pl">')
+            if i >= 0:
+                part = part[:i] + clean(ises[aid][1], aid) + part[balanced(part, i):]
+        else:
+            missing.append(aid + ":IS")
+        if aid in cfs:
+            anchor = "<h4>Cash flow statement</h4>"
+            pm = re.search(r'<p class="per">[^<]*?per \$100 of ([^(<]+)', part)
+            basis = pm.group(1).strip() if pm else "revenue"
+            cf = f'<p class="per">Illustrative cash walk, per $100 of {basis}</p>\n        ' + clean(cfs[aid][1], aid)
+            part = part.replace(anchor, anchor + "\n        " + cf, 1)
+        else:
+            missing.append(aid + ":CF")
+        out.append(part)
+    if missing:
+        print(f"detail {sid}: missing {missing}", file=sys.stderr)
+    return "".join(out)
+
+
+def sources_section(sectors):
+    if not SOURCES:
+        return ""
+    names = {s["id"]: s["name"] for s in sectors}
+    for s in sectors:
+        for sub in s["subs"]:
+            names[sub["id"]] = sub["name"]
+    parts = []
+    for s in sectors:
+        items = SOURCES.get(s["id"], [])
+        if not items:
+            continue
+        seen, lis = set(), []
+        for fid, href, lab in items:
+            if href in seen:
+                continue
+            seen.add(href)
+            used = sorted({names.get(f, f) for f, h, _ in items if h == href}, key=lambda x: (x != s["name"], x))
+            lis.append(f'<li><a href="{esc(href)}">{lab}</a> <span>· {esc(", ".join(used))}</span></li>')
+        parts.append(f'<div><h3>{esc(s["name"])}</h3><ul>{"".join(lis)}</ul></div>')
+    n = sum(len({h for _, h, _ in v}) for v in SOURCES.values())
+    return f'''<section class="band srcs" id="sources">
+  <div class="wrap">
+    <h2>Sources for market sizes</h2>
+    <p class="lede">Every market-size figure links to where it came from. These are the {n} sources, grouped by sector, with the industries each one supports. Figures without a published source are labelled as estimates and give their basis next to the figure.</p>
+    <div class="sgrid">{"".join(parts)}</div>
+  </div>
+</section>
+'''
 
 
 def merge_winds(frag, sid):
@@ -231,14 +354,14 @@ def main():
         if not p.exists():
             print(f"missing {sid}", file=sys.stderr)
             continue
-        sectors.append(parse(merge_winds(p.read_text(), sid), sid))
+        sectors.append(parse(merge_detail(merge_winds(p.read_text(), sid), sid, None), sid))
     head = (ROOT / "shell_head.html").read_text()
     intro = (ROOT / "shell_intro.html").read_text()
     body = "\n".join(s["html"] for s in sectors)
     foot = ('<footer class="band"><div class="wrap"><p>The figures here are typical, approximate ranges for US public companies and buyouts. '
             'They are meant for interview preparation, not investment decisions. Company ownership and deal status reflect what was known '
             'through mid-2026 and change often, so check anything you plan to cite.</p></div></footer>')
-    out = head + hero(sectors) + intro + compare(sectors) + body + foot + SCRIPT + "\n</body>\n</html>\n"
+    out = head + hero(sectors) + intro + compare(sectors) + body + sources_section(sectors) + foot + SCRIPT + "\n</body>\n</html>\n"
     (ROOT / "primer.html").write_text(out)
     for s in sectors:
         print(s["id"], len(s["subs"]), [x["id"] for x in s["subs"] if ebitda_mid(x["stats"].get("Typical valuation", "")) is None])

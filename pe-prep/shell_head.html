@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US industry primer</title>
-<meta name="claude:search" content="A deep reference primer on every major US industry for private equity interview preparation, covering 11 sectors and about 95 sub-industries. For each, it walks through the income statement, cash flow statement and balance sheet, then the key metrics, typical valuation multiples, drivers, leading companies, competitive dynamics and the private equity angle. It also sets out the tailwinds and headwinds facing each industry. It opens with a transit-map style chart of where industries trade and includes a sortable comparison table. Also called a sector primer, industry cheat sheet or buyout sector guide.">
+<meta name="claude:search" content="A deep reference primer on every major US industry for private equity interview preparation, covering 11 sectors and about 95 sub-industries. For each, it walks through the income statement, cash flow statement and balance sheet, then the key metrics, typical valuation multiples, drivers, leading companies, competitive dynamics and the private equity angle. Each industry shows an estimated US market size with linked sources and a line-by-line income statement and cash flow walk. It also sets out the tailwinds and headwinds facing each industry. It opens with a transit-map style chart of where industries trade and includes a sortable comparison table. Also called a sector primer, industry cheat sheet or buyout sector guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,6 +150,25 @@ dl.stats dd{margin:0;font-size:clamp(17px,1.8vw,21px);font-weight:800;line-heigh
 .winds.sw{margin:26px 0 8px}
 .winds.sw h4{font-size:19px}
 @media(max-width:800px){.winds{grid-template-columns:1fr}}
+.size{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 22px;align-items:baseline;margin:16px 0 4px;padding:14px 18px;background:var(--panel);border-radius:12px;max-width:980px}
+.size p{margin:0}
+.size .fig{grid-row:span 2;font-size:15px;color:var(--mute);max-width:15em}
+.size .fig b{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:800;color:var(--ink);line-height:1.1}
+.size .src{font-size:14px;color:var(--mute)}
+.size .src a{color:var(--ink)}
+@media(max-width:640px){.size{grid-template-columns:1fr}.size .fig{grid-row:auto;max-width:none}}
+.sec-head .size{margin-top:20px}
+.pl .r.s{font-size:13.5px}
+.pl .r.s span{padding-left:14px;color:var(--mute)}
+.pl .r.s i{opacity:.35}
+.pl .r.s b{font-weight:500;color:var(--mute)}
+.pl .r.g i{background:var(--green)}
+.pl.cf{margin-bottom:16px}
+.srcs .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(18px,3vw,36px);margin-top:24px}
+.srcs h3{font-size:18px;margin-bottom:8px}
+.srcs ul{font-size:14.5px;padding-left:18px}
+.srcs li span{color:var(--mute)}
+.srcs a{overflow-wrap:anywhere}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 @media(max-width:600px){table{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.dot{transition:transform .12s}}
